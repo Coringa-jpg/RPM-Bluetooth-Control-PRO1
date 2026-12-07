@@ -26,6 +26,10 @@ jobs:
         with:
           gradle-version: '8.7'
       - run: gradle --no-daemon assembleDebug lintDebug
+      - name: Exibir relatório completo do Lint em caso de falha
+        if: failure()
+        run: |
+          find app/build -name 'lint-results-debug.txt' -exec cat {} \; || true
       - run: cp app/build/outputs/apk/debug/app-debug.apk RPM-Bluetooth-Control-PRO-1.0.apk
       - uses: actions/upload-artifact@v4
         with:
