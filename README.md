@@ -1,1 +1,7 @@
-# RPM-Bluetooth-Control-PRO1
+# RPM Bluetooth Control PRO — V1.0 experimental
+
+Aplicativo Android nativo para controle local BLE GATT do próprio aparelho. Interface em português, 9 modos digitais aproximados, intensidade relativa 0–9, 9 modos nativos alternativos, timer, preferências e parada. Sem internet e sem broadcast.
+
+Protocolo experimental AAA0/AAA1: https://buttplug.io/stpihkal/protocols/muse/. O modelo XKD2Y não foi testado. O LS Controller pode usar outro protocolo por anúncios Bluetooth; nesses casos este app não funcionará. A intensidade física não é medida. Os padrões digitais são aproximações, não os originais. Modos nativos não oferecem controle de potência independente. Se a conexão cair, a parada por Bluetooth não é garantida. Testar somente seu dispositivo, fora do corpo, com botão físico acessível e consentimento de qualquer usuário. Não é dispositivo de segurança.
+
+Compilação GitHub Actions: JDK 17, Gradle 8.7, Android SDK 35. APK debug na aba Actions e, se a publicação funcionar, em Releases. Não validado em hardware.
