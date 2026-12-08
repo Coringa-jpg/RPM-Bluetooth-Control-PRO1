@@ -8,3 +8,6 @@ Compilação GitHub Actions: JDK 17, Gradle 8.7, Android SDK 35. APK debug na ab
 
 ## Versão 1.2
 Busca passiva em quatro etapas (desligado, ligado, desligado, ligado), atualização de RSSI durante a busca, candidatos repetidos, lista recolhível e código do produto salvo apenas no telefone. Endereços BLE podem mudar; a comparação não comprova propriedade. A conexão de diagnóstico exige confirmação explícita; não há transmissão de comandos por anúncios. O controle GATT anterior permanece experimental. Nenhum comando de motor é enviado ao desconectar após diagnóstico inativo.
+
+## Versão 1.3
+A versão exibida no cabeçalho e rodapé é gerada pelo Gradle (BuildConfig.VERSION_NAME e VERSION_CODE). O nome do APK e da release deriva do manifesto compilado. O código de vinculação numérico continua sendo somente referência local; o painel diferencia cadastro e conexão GATT. Nenhuma nova compatibilidade de protocolo foi comprovada.

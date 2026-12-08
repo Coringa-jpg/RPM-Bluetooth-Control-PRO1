@@ -30,14 +30,25 @@ jobs:
         if: failure()
         run: |
           find app/build -name 'lint-results-debug.txt' -exec cat {} \; || true
-      - run: cp app/build/outputs/apk/debug/app-debug.apk RPM-Bluetooth-Control-PRO-1.2.apk
+      - name: Identificar versão real e preparar APK
+        shell: bash
+        run: |
+          APK=app/build/outputs/apk/debug/app-debug.apk
+          AAPT="$ANDROID_HOME/build-tools/34.0.0/aapt"
+          VERSION=$("$AAPT" dump badging "$APK" | sed -n "s/^package: .*versionName='\([^']*\)'.*/\1/p")
+          test -n "$VERSION"
+          [[ "$VERSION" =~ ^[A-Za-z0-9._-]+$ ]]
+          FILE="RPM-Bluetooth-Control-PRO-${VERSION}.apk"
+          cp "$APK" "$FILE"
+          echo "APK_VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "APK_FILE=$FILE" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@v4
         with:
           name: RPM-Bluetooth-Control-APK
-          path: RPM-Bluetooth-Control-PRO-1.2.apk
+          path: ${{ env.APK_FILE }}
       - name: Publicar APK experimental
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="v1.2-build-${GITHUB_RUN_NUMBER}"
-          gh release create "$tag" RPM-Bluetooth-Control-PRO-1.2.apk --target "$GITHUB_SHA" --title "RPM Bluetooth Control 1.2 diagnóstico" --notes "APK debug. Compatibilidade XKD2Y não validada. Leia o README." 
+          tag="v${APK_VERSION}-build-${GITHUB_RUN_NUMBER}"
+          gh release create "$tag" "$APK_FILE" --target "$GITHUB_SHA" --title "RPM Bluetooth Control ${APK_VERSION} diagnóstico" --notes "APK debug. Compatibilidade XKD2Y não validada. Leia o README." 
