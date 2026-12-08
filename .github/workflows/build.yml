@@ -30,14 +30,14 @@ jobs:
         if: failure()
         run: |
           find app/build -name 'lint-results-debug.txt' -exec cat {} \; || true
-      - run: cp app/build/outputs/apk/debug/app-debug.apk RPM-Bluetooth-Control-PRO-1.1.apk
+      - run: cp app/build/outputs/apk/debug/app-debug.apk RPM-Bluetooth-Control-PRO-1.2.apk
       - uses: actions/upload-artifact@v4
         with:
           name: RPM-Bluetooth-Control-APK
-          path: RPM-Bluetooth-Control-PRO-1.1.apk
+          path: RPM-Bluetooth-Control-PRO-1.2.apk
       - name: Publicar APK experimental
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="v1.1-build-${GITHUB_RUN_NUMBER}"
-          gh release create "$tag" RPM-Bluetooth-Control-PRO-1.1.apk --target "$GITHUB_SHA" --title "RPM Bluetooth Control 1.1 diagnóstico" --notes "APK debug. Compatibilidade XKD2Y não validada. Leia o README." 
+          tag="v1.2-build-${GITHUB_RUN_NUMBER}"
+          gh release create "$tag" RPM-Bluetooth-Control-PRO-1.2.apk --target "$GITHUB_SHA" --title "RPM Bluetooth Control 1.2 diagnóstico" --notes "APK debug. Compatibilidade XKD2Y não validada. Leia o README." 
